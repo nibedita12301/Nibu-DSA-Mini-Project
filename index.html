@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StackWrite | Undo-Redo Text Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">S</div>
+            <div>
+                <h2>StackWrite</h2>
+                <p>Stack-based editor</p>
+            </div>
+        </div>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <button class="nav-item active" id="editorNav">
+            <span>✎</span> Text Editor
+        </button>
+
+        <button class="nav-item" id="historyNav">
+            <span>◷</span> History
+        </button>
+
+        <button class="nav-item" id="visualizerNav">
+            <span>▤</span> Stack Visualizer
+        </button>
+
+        <div class="sidebar-card">
+            <div class="sidebar-card-icon">⌘</div>
+            <h3>Stack Learning</h3>
+            <p>Explore how LIFO works with real-time undo and redo operations.</p>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="avatar">DS</div>
+            <div>
+                <strong>DSA Project</strong>
+                <small>Semester 3</small>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="topbar">
+            <div>
+                <p class="breadcrumb">Workspace / Text Editor</p>
+                <h1>Text Editor</h1>
+            </div>
+
+            <div class="topbar-actions">
+                <span id="saveStatus" class="save-status">● Saved</span>
+                <button class="icon-button" id="themeBtn" title="Toggle theme">☾</button>
+            </div>
+        </header>
+
+        <!-- TOOLBAR -->
+        <section class="toolbar">
+            <div class="toolbar-left">
+                <button class="tool-button" id="undoBtn" title="Ctrl+Z">
+                    ↶ Undo
+                </button>
+
+                <button class="tool-button" id="redoBtn" title="Ctrl+Y">
+                    ↷ Redo
+                </button>
+
+                <div class="toolbar-divider"></div>
+
+                <button class="tool-button" id="newBtn">
+                    ＋ New
+                </button>
+
+                <button class="tool-button" id="clearBtn">
+                    ⌫ Clear
+                </button>
+            </div>
+
+            <div class="toolbar-right">
+                <button class="primary-button" id="downloadBtn">
+                    ↓ Download
+                </button>
+            </div>
+        </section>
+
+        <!-- EDITOR -->
+        <section class="editor-card">
+            <div class="editor-heading">
+                <div>
+                    <span class="document-icon">▤</span>
+                    <input id="documentTitle" value="Untitled Document" maxlength="60">
+                </div>
+
+                <span class="live-badge">
+                    <span class="live-dot"></span> LIVE
+                </span>
+            </div>
+
+            <textarea
+                id="editor"
+                placeholder="Start writing something here...
+
+Try typing text, then use Undo and Redo to explore how stacks work."
+                spellcheck="true"
+            ></textarea>
+
+            <div class="editor-footer">
+                <span id="wordCount">0 words</span>
+                <span id="charCount">0 characters</span>
+                <span id="lineCount">1 line</span>
+            </div>
+        </section>
+
+        <!-- STACK PANELS -->
+        <section class="stack-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Stack Visualization</h2>
+                    <p>Visual representation of LIFO operations</p>
+                </div>
+
+                <button class="small-button" id="stepBtn">
+                    ▶ Simulate Step
+                </button>
+            </div>
+
+            <div class="stack-grid">
+
+                <!-- UNDO -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div>
+                            <div class="stack-title">
+                                <span class="stack-icon undo-icon">↶</span>
+                                Undo Stack
+                            </div>
+                            <p>Previous text states</p>
+                        </div>
+
+                        <span class="stack-count" id="undoCount">0</span>
+                    </div>
+
+                    <div class="stack-container" id="undoStack">
+                        <div class="stack-empty">Stack is empty</div>
+                    </div>
+
+                    <div class="stack-footer">
+                        <span>TOP</span>
+                        <span>Last saved state</span>
+                    </div>
+                </div>
+
+                <!-- REDO -->
+                <div class="stack-card">
+                    <div class="stack-header">
+                        <div>
+                            <div class="stack-title">
+                                <span class="stack-icon redo-icon">↷</span>
+                                Redo Stack
+                            </div>
+                            <p>Undone text states</p>
+                        </div>
+
+                        <span class="stack-count" id="redoCount">0</span>
+                    </div>
+
+                    <div class="stack-container" id="redoStack">
+                        <div class="stack-empty">Stack is empty</div>
+                    </div>
+
+                    <div class="stack-footer">
+                        <span>TOP</span>
+                        <span>Last undone state</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- STATISTICS -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon purple">↶</div>
+                <div>
+                    <p>Undo Operations</p>
+                    <h3 id="undoOperations">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon blue">↷</div>
+                <div>
+                    <p>Redo Operations</p>
+                    <h3 id="redoOperations">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">▤</div>
+                <div>
+                    <p>Total Operations</p>
+                    <h3 id="totalOperations">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">⌁</div>
+                <div>
+                    <p>Stack Capacity</p>
+                    <h3>50 States</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- HISTORY -->
+        <section class="history-card" id="historySection">
+            <div class="section-heading">
+                <div>
+                    <h2>Operation History</h2>
+                    <p>Recent editor and stack operations</p>
+                </div>
+
+                <button class="small-button" id="clearHistoryBtn">
+                    Clear History
+                </button>
+            </div>
+
+            <div class="history-list" id="historyList">
+                <div class="history-empty">No operations yet.</div>
+            </div>
+        </section>
+
+        <!-- LEARNING PANEL -->
+        <section class="learning-card" id="learningSection">
+            <div class="learning-header">
+                <div class="learning-icon">⌘</div>
+                <div>
+                    <h2>How Stack Works</h2>
+                    <p>Data Structure Learning</p>
+                </div>
+            </div>
+
+            <div class="learning-grid">
+                <div>
+                    <h3>Push</h3>
+                    <p>Adding a new state to the top of a stack.</p>
+                </div>
+
+                <div>
+                    <h3>Pop</h3>
+                    <p>Removing the top state from a stack.</p>
+                </div>
+
+                <div>
+                    <h3>Peek</h3>
+                    <p>Viewing the top element without removing it.</p>
+                </div>
+
+                <div>
+                    <h3>LIFO</h3>
+                    <p>Last In, First Out: the last element added is removed first.</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            StackWrite • DSA Mini Project • Stack-Based Undo & Redo
+        </footer>
+
+    </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
